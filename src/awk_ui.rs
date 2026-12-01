@@ -716,9 +716,6 @@ impl Skin {
                 let cap = [0x9a, 0xec, 0x85, 0xda, 0x7a, 0xe6, 0x8b, 0xe0, 0x9a].map(|g: u8| fade(rgb(g, g.saturating_add(3), g.saturating_add(6))));
                 disc_conic(&p, c, r * 0.6, &cap, a);
                 p.circle_stroke(c, r * 0.6, Stroke::new(1.0_f32, Color32::from_black_alpha(140)));
-                if hot {
-                    p.circle_stroke(c, r + 1.5, Stroke::new(1.0_f32, al(self.acc, 0.6)));
-                }
                 line(&p, polar(c, a, r * 0.64), polar(c, a, r * 0.95), fade(rgb(0xf4, 0xf4, 0xf4)), if big { 2.6 } else { 2.0 });
                 line(&p, polar(c, a, r * 0.2), polar(c, a, r * 0.55), Color32::from_black_alpha(200), 1.6);
                 let ly = c.y + r + if big { 22.0 } else { 11.0 };
@@ -803,9 +800,6 @@ impl Skin {
                 p.circle_filled(c, r, rgb(0x0f, 0x10, 0x12));
                 let cap = [0xa6, 0xe2, 0x9a, 0xd4, 0x95, 0xdf, 0xa1, 0xd8, 0xa6].map(|g: u8| rgb(g, g.saturating_add(3), g.saturating_add(7)));
                 disc_conic(p, c, r - 1.5, &cap, a);
-                if hot {
-                    p.circle_stroke(c, r + 1.0, Stroke::new(1.0_f32, al(self.acc, 0.7)));
-                }
                 line(p, polar(c, a, r * 0.25), polar(c, a, r - 2.5), rgb(0x1a, 0x1c, 0x1f), 2.2);
             }
         }
